@@ -1,6 +1,7 @@
 import { getCachedFavicon } from "./favicons.js";
+import { enableShortcutDragging } from "./shortcut-drag.js";
 import { observePreference, updatePreference } from "./storage.js";
-import { element, icon, showStorageError } from "./ui.js";
+import { element, icon, showStorageError, showToast } from "./ui.js";
 
 const shortcutLimit = 10;
 const defaultShortcuts = [
@@ -16,6 +17,8 @@ bundledIcons.set("flow.google.com", "flow");
 
 const grid = element("shortcut-grid");
 const editButton = element("edit-shortcuts");
+const reorderHint = element("shortcut-reorder-hint");
+const reorderStatus = element("shortcut-reorder-status");
 const dialog = element("shortcut-dialog");
 const form = element("shortcut-form");
 const nameInput = element("shortcut-name");
@@ -28,6 +31,7 @@ let shortcuts = defaultShortcuts;
 let editing = false;
 let selectedId;
 let busy = false;
+let cancelDrag;
 
 function normalizeUrl(input) {
   const address = input.trim();
@@ -61,6 +65,7 @@ function slotIcon(shortcut) {
   const favicon = document.createElement("img");
   favicon.className = "shortcut-favicon";
   favicon.alt = "";
+  favicon.draggable = false;
   favicon.hidden = true;
   favicon.decoding = "async";
   favicon.referrerPolicy = "no-referrer";
@@ -96,7 +101,10 @@ function shortcutTile(shortcut) {
   if (shortcut) {
     control.dataset.shortcutId = shortcut.id;
     control.title = shortcut.name;
-    if (editing) control.setAttribute("aria-label", `Edit ${shortcut.name}`);
+    if (editing) {
+      control.setAttribute("aria-label", `Edit ${shortcut.name}`);
+      if (shortcuts.length > 1) control.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight");
+    }
   } else {
     control.id = "add-shortcut";
     control.title = `Add shortcut (${shortcuts.length} of ${shortcutLimit} used)`;
@@ -122,11 +130,15 @@ function editorTrigger(id) {
 }
 
 function renderShortcuts(value = defaultShortcuts) {
+  cancelDrag?.();
   const active = document.activeElement;
   const restoreFocus = grid.contains(active);
   const activeId = active?.dataset.shortcutId;
   shortcuts = value;
   if (!shortcuts.length) editing = false;
+  const reorderable = editing && shortcuts.length > 1;
+  grid.toggleAttribute("data-reorderable", reorderable);
+  reorderHint.hidden = !reorderable;
   editButton.disabled = !shortcuts.length;
   editButton.setAttribute("aria-pressed", String(editing));
   editButton.querySelector("span").textContent = editing ? "Done" : "Edit";
@@ -178,9 +190,44 @@ function shortcutError(message) {
   return error;
 }
 
+async function moveShortcut(id, targetId) {
+  const from = shortcuts.findIndex((shortcut) => shortcut.id === id);
+  const to = shortcuts.findIndex((shortcut) => shortcut.id === targetId);
+  if (from < 0 || to < 0 || from === to) return;
+
+  const afterTarget = from < to;
+  try {
+    const updated = await updatePreference("shortcuts", (current = defaultShortcuts) => {
+      const moved = current.find((shortcut) => shortcut.id === id);
+      const remaining = current.filter((shortcut) => shortcut.id !== id);
+      const targetIndex = remaining.findIndex((shortcut) => shortcut.id === targetId);
+      if (!moved || targetIndex < 0) throw shortcutError("A shortcut was removed in another tab.");
+      remaining.splice(targetIndex + Number(afterTarget), 0, moved);
+      return remaining;
+    });
+    const index = updated.findIndex((shortcut) => shortcut.id === id);
+    reorderStatus.textContent = `Moved ${updated[index].name} to position ${index + 1} of ${updated.length}.`;
+  } catch (error) {
+    showToast(error instanceof Error && error.name === "ShortcutError"
+      ? error.message : "The shortcut order couldn't be saved.");
+  }
+}
+
 export function initializeShortcuts() {
+  cancelDrag = enableShortcutDragging(grid, moveShortcut);
   renderShortcuts();
   observePreference("shortcuts", renderShortcuts, showStorageError);
+
+  grid.addEventListener("keydown", (event) => {
+    if (!grid.hasAttribute("data-reorderable") || event.altKey || event.ctrlKey ||
+        event.metaKey || event.shiftKey || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    const id = event.target.closest("button[data-shortcut-id]")?.dataset.shortcutId;
+    if (!id) return;
+    event.preventDefault();
+    const index = shortcuts.findIndex((shortcut) => shortcut.id === id);
+    const target = shortcuts[index + (event.key === "ArrowLeft" ? -1 : 1)];
+    if (target) moveShortcut(id, target.id);
+  });
 
   editButton.addEventListener("click", () => {
     editing = !editing;

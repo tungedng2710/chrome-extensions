@@ -77,7 +77,9 @@
             <span>Edit</span>
           </button>
         </header>
+        <p class="shortcut-hint" id="shortcut-reorder-hint" hidden>Drag to reorder, or focus a shortcut and use the left and right arrow keys.</p>
         <ul class="shortcut-grid" id="shortcut-grid"></ul>
+        <p class="visually-hidden" id="shortcut-reorder-status" role="status"></p>
       </section>
     </main>
 
@@ -107,38 +109,44 @@
         </button>
       </form>
     </header>
-    <section class="settings-section" aria-labelledby="wallpaper-title">
-      <h3 id="wallpaper-title">Wallpaper</h3>
-      <div class="wallpaper-preview" id="wallpaper-preview" aria-hidden="true">
-        <img id="preview-image" alt="" hidden>
-        <svg id="preview-video-icon" aria-hidden="true" hidden><use href="assets/icons.svg#video"></use></svg>
-      </div>
-      <p class="setting-hint" id="media-status" role="status"></p>
-      <div class="setting-actions">
-        <input type="file" id="wallpaper-file" accept="image/*,video/*,.m4v,.mkv" hidden>
-        <button class="primary-button" id="choose-wallpaper" type="button">
-          <svg aria-hidden="true"><use href="assets/icons.svg#upload"></use></svg>
-          Choose image or video
-        </button>
-        <button class="secondary-button" id="reset-wallpaper" type="button" disabled>Restore default</button>
-      </div>
-      <label class="setting-row dim-row" for="wallpaper-dim">
-        <span>Wallpaper dimming</span>
-        <input id="wallpaper-dim" type="range" min="0" max="70" step="5" value="15">
-        <output id="dimming-value" for="wallpaper-dim">15%</output>
-      </label>
-    </section>
-    <section class="settings-section" aria-labelledby="appearance-title">
-      <h3 id="appearance-title">Appearance</h3>
-      <label class="setting-row" for="clock-format">
-        <span>Clock format</span>
-        <select id="clock-format">
-          <option value="system">Browser default</option>
-          <option value="12">12-hour</option>
-          <option value="24">24-hour</option>
-        </select>
-      </label>
-    </section>
+    <div class="settings-content">
+      <section class="settings-section" aria-labelledby="wallpaper-title">
+        <h3 id="wallpaper-title">Wallpaper</h3>
+        <div class="wallpaper-preview" id="wallpaper-preview" aria-hidden="true">
+          <img id="preview-image" alt="" hidden>
+          <svg id="preview-video-icon" aria-hidden="true" hidden><use href="assets/icons.svg#video"></use></svg>
+        </div>
+        <p class="setting-hint" id="media-status" role="status"></p>
+        <div class="setting-actions">
+          <input type="file" id="wallpaper-file" accept="image/*,video/*,.m4v,.mkv" hidden>
+          <button class="primary-button" id="choose-wallpaper" type="button">
+            <svg aria-hidden="true"><use href="assets/icons.svg#upload"></use></svg>
+            Choose image or video
+          </button>
+          <button class="secondary-button" id="reset-wallpaper" type="button" disabled>Restore default</button>
+        </div>
+        <fieldset class="wallpaper-presets" id="wallpaper-presets">
+          <legend>Built-in wallpapers</legend>
+          <div class="wallpaper-preset-grid" id="wallpaper-preset-grid"></div>
+        </fieldset>
+        <label class="setting-row dim-row" for="wallpaper-dim">
+          <span>Wallpaper dimming</span>
+          <input id="wallpaper-dim" type="range" min="0" max="70" step="5" value="15">
+          <output id="dimming-value" for="wallpaper-dim">15%</output>
+        </label>
+      </section>
+      <section class="settings-section" aria-labelledby="appearance-title">
+        <h3 id="appearance-title">Appearance</h3>
+        <label class="setting-row" for="clock-format">
+          <span>Clock format</span>
+          <select id="clock-format">
+            <option value="system">Browser default</option>
+            <option value="12">12-hour</option>
+            <option value="24">24-hour</option>
+          </select>
+        </label>
+      </section>
+    </div>
   </dialog>
 
   <dialog class="glass dialog shortcut-dialog" id="shortcut-dialog" aria-labelledby="shortcut-dialog-title">

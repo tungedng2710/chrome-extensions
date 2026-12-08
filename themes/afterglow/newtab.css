@@ -286,6 +286,19 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
 }
 .compact-button svg { width: 13px; height: 13px; }
 .compact-button:hover, .compact-button[aria-pressed="true"] { background: rgb(231 211 255 / 22%); }
+.shortcut-hint {
+  margin: -2px 1px 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .shortcut-grid {
   display: grid;
   grid-template-columns: repeat(var(--shortcut-columns, 7), minmax(0, 1fr));
@@ -309,6 +322,25 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
   transition: background-color .2s ease;
 }
 .shortcut:hover { background-color: rgb(237 221 255 / 12%); }
+.shortcut-grid[data-reorderable] .shortcut[data-shortcut-id] {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.shortcut-grid.is-reordering,
+.shortcut-grid.is-reordering .shortcut[data-shortcut-id] { cursor: grabbing; }
+.shortcut.is-dragging {
+  z-index: 1;
+  pointer-events: none;
+  background: #403655;
+  box-shadow: 0 8px 25px rgb(12 11 29 / 45%);
+}
+.shortcut-drop-target {
+  border-radius: 17px;
+  outline: 1px dashed var(--focus);
+  outline-offset: 1px;
+  background: rgb(232 206 255 / 16%);
+}
 .shortcut-icon {
   position: relative;
   display: grid;
@@ -466,6 +498,18 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
 }
 .dialog::backdrop { background: rgb(7 8 19 / 44%); backdrop-filter: blur(5px); }
 .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#settings[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#settings .dialog-header { flex: none; }
+.settings-content {
+  min-height: 0;
+  margin-inline: -8px;
+  padding-inline: 8px;
+  overflow: auto;
+}
 .dialog h2 { font-size: 23px; font-weight: 800; letter-spacing: -.045em; }
 .dialog h3 { margin-bottom: 10px; font-size: 14px; font-weight: 800; }
 .close-button { width: 34px; height: 34px; }
@@ -484,6 +528,73 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
 .wallpaper-preview.is-video { background: linear-gradient(130deg, #40395a, #23263f); }
 .wallpaper-preview img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
 .wallpaper-preview svg { width: 34px; height: 34px; }
+.wallpaper-presets {
+  min-inline-size: 0;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+}
+.wallpaper-presets legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.wallpaper-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.wallpaper-option {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: rgb(226 206 251 / 7%);
+  cursor: pointer;
+}
+.wallpaper-option:hover { background: rgb(226 206 251 / 15%); }
+.wallpaper-option:has(input:checked) {
+  border-color: var(--focus);
+  background: rgb(226 206 251 / 19%);
+}
+.wallpaper-option:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.wallpaper-option:has(input:disabled) { cursor: default; }
+.wallpaper-option img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #17223b;
+}
+.wallpaper-option-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px;
+  padding: 5px 7px;
+  font-size: 11px;
+  font-weight: 750;
+}
+.wallpaper-option-resolution { color: var(--muted); font-size: 10px; }
+.wallpaper-option-check {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: #261b3d;
+  background: var(--focus);
+}
+.wallpaper-option:has(input:checked) .wallpaper-option-check { display: grid; }
+.wallpaper-option-check svg { width: 14px; height: 14px; }
+.wallpaper-presets + .dim-row { margin-top: 12px; }
 .setting-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .setting-hint {
   margin-block: 8px 10px;
@@ -587,6 +698,9 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
   .shortcut-icon { width: 43px; height: 43px; border-radius: 13px; }
   .shortcut-icon svg { width: 23px; height: 23px; }
   .shortcut-label { font-size: 10px; }
+}
+@media (max-width: 420px) {
+  .wallpaper-preset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 375px) {
   .gmail span { display: none; }

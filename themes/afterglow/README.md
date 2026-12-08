@@ -12,7 +12,9 @@ Afterglow replaces Chrome's New Tab page with a live local clock, a browsable mo
 ## Customize
 
 - Open **Customize** to upload a photo or a browser-supported video such as MP4 or WebM, adjust wallpaper dimming, or choose a 12- or 24-hour clock. Video loops without sound. The wallpaper label opens the same settings, and a playback button appears for videos.
+- Choose a preset under **Built-in wallpapers**. Afterglow saves the selection across tabs, and the bundled photos work offline. **Restore default** selects Alpine Dusk.
 - Select **Add shortcut** to add a website. Select **Edit**, then choose a shortcut to change or remove it. The six included links count toward the ten-shortcut limit.
+- In **Edit** mode, drag shortcuts into the order you want. You can also focus a shortcut and move it with the left and right arrow keys. Afterglow saves the order as you move items.
 - Shortcuts use the site's favicon from Chrome's cache, with bundled favicons for the included links and Flow. For other sites, Afterglow tries the site's `/favicon.ico` and displays the shortcut's initial if the icon is unavailable. Open the site once in Chrome to pick up a favicon published at a custom path.
 - Use the calendar arrows to browse months and **Today** to return to the current month.
 
@@ -21,6 +23,13 @@ Wallpapers and preferences are stored in the Chrome profile where Afterglow is i
 ## Assets
 
 The default [Alpine Dusk wallpaper](assets/alpine-dusk.webp) was created with built-in ImageGen and compressed to WebP for the extension. Manrope is included under its [Open Font License](assets/manrope-OFL.txt). The Google and Google Maps launcher icons are from [Simple Icons](https://github.com/simple-icons/simple-icons).
+
+The four 4K wallpapers were cropped to 3840 × 2160 from larger photographs and encoded as WebP. [Unsplash License](https://unsplash.com/license)
+
+- Forest Mist by Clyde He. [Original photo](https://unsplash.com/photos/nature-photography-of-pine-trees-covered-by-fogs-TEND07a9xDg)
+- Black Sand by Bernd Dittrich. [Original photo](https://unsplash.com/photos/an-aerial-view-of-a-beach-and-ocean-U6h1HtAox4I)
+- Desert Ridges by NIR HIMI. [Original photo](https://unsplash.com/photos/dark-sand-dunes-under-a-hazy-sky-Nl8huOhdcQA)
+- Harbour Lights by Matthieu Bühler. [Original photo](https://unsplash.com/photos/river-surrounded-with-high-rise-building-during-nighttime-WnfKYqxWH8Q)
 
 Bundled shortcut icons come from the favicons published by [Chrome Web Store](https://ssl.gstatic.com/chrome/webstore/images/icon_96px.png), [GitHub](https://github.githubassets.com/favicons/favicon.png), [ChatGPT](https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon-48x48.7d42b2e65f.png), [Claude](https://claude.ai/favicon.ico), [Hugging Face](https://huggingface.co/favicon.ico), [TONVERSE](https://tungedng2710.github.io/assets/brand_assets/icons/favicon-512.png), and [Google Flow](https://www.gstatic.com/aitestkitchen/website/flow/favicon/flow_icon_192.png).
 

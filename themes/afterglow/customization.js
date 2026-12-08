@@ -1,9 +1,16 @@
 import { setClockFormat } from "./clock.js";
 import { observePreference, updatePreference } from "./storage.js";
-import { element, showStorageError } from "./ui.js";
+import { element, icon, showStorageError } from "./ui.js";
 
-const defaultWallpaper = "Alpine Dusk";
-const defaultDimming = { stock: 15, custom: 40 };
+const defaultPreset = { id: "alpine-dusk", name: "Alpine Dusk", dimming: 15 };
+const builtInWallpapers = [
+  defaultPreset,
+  { id: "forest-mist", name: "Forest Mist", dimming: 20 },
+  { id: "black-sand", name: "Black Sand", dimming: 35 },
+  { id: "desert-ridges", name: "Desert Ridges", dimming: 20 },
+  { id: "harbour-lights", name: "Harbour Lights", dimming: 25 },
+];
+const wallpaperById = new Map(builtInWallpapers.map((preset) => [preset.id, preset]));
 const settings = element("settings");
 const video = element("wallpaper-video");
 const photo = element("wallpaper-image");
@@ -14,16 +21,64 @@ const wallpaperInput = element("wallpaper-file");
 const mediaStatus = element("media-status");
 const chooseWallpaper = element("choose-wallpaper");
 const resetWallpaper = element("reset-wallpaper");
+const presetPicker = element("wallpaper-presets");
+const presetGrid = element("wallpaper-preset-grid");
 const dimControl = element("wallpaper-dim");
 const formatControl = element("clock-format");
 const playbackButton = element("playback");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-let wallpaper;
+let selectedPreset = defaultPreset;
 let wallpaperUrl;
 let playbackChoice;
 let dimmingPreference;
 let wallpaperBusy = false;
+
+function presetImage(preset, thumbnail = false) {
+  if (preset === defaultPreset) return "assets/alpine-dusk.webp";
+  return `assets/wallpapers/${preset.id}${thumbnail ? "-thumb" : ""}.webp`;
+}
+
+function updatePresetSelection() {
+  for (const input of presetGrid.querySelectorAll("input")) {
+    input.checked = input.value === selectedPreset?.id;
+  }
+}
+
+function renderPresetPicker() {
+  presetGrid.replaceChildren(...builtInWallpapers.map((preset) => {
+    const option = document.createElement("label");
+    option.className = "wallpaper-option";
+
+    const input = document.createElement("input");
+    input.className = "visually-hidden";
+    input.type = "radio";
+    input.name = "wallpaper-preset";
+    input.value = preset.id;
+
+    const thumbnail = document.createElement("img");
+    thumbnail.alt = "";
+    thumbnail.loading = "lazy";
+    thumbnail.src = presetImage(preset, true);
+
+    const caption = document.createElement("span");
+    caption.className = "wallpaper-option-caption";
+    caption.textContent = preset.name;
+    if (preset !== defaultPreset) {
+      const resolution = document.createElement("span");
+      resolution.className = "wallpaper-option-resolution";
+      resolution.textContent = "4K";
+      caption.append(" ", resolution);
+    }
+
+    const check = document.createElement("span");
+    check.className = "wallpaper-option-check";
+    check.append(icon("check"));
+    option.append(input, thumbnail, caption, check);
+    return option;
+  }));
+  updatePresetSelection();
+}
 
 function syncPlaybackButton() {
   const playing = !video.paused;
@@ -43,7 +98,9 @@ function syncPlayback() {
 }
 
 function renderWallpaper(value) {
-  wallpaper = value;
+  const file = value?.file;
+  selectedPreset = file ? undefined : wallpaperById.get(value?.id) ?? defaultPreset;
+  updatePresetSelection();
   renderDimming(dimmingPreference);
   video.pause();
   video.hidden = true;
@@ -54,9 +111,10 @@ function renderWallpaper(value) {
   photo.removeAttribute("src");
   preview.removeAttribute("src");
   if (wallpaperUrl) URL.revokeObjectURL(wallpaperUrl);
-  wallpaperUrl = value ? URL.createObjectURL(value.file) : undefined;
+  wallpaperUrl = file ? URL.createObjectURL(file) : undefined;
 
-  const isVideo = value?.kind === "video";
+  const isVideo = Boolean(file && value.kind === "video");
+  const imageSource = selectedPreset && selectedPreset !== defaultPreset ? presetImage(selectedPreset) : wallpaperUrl;
   playbackChoice = undefined;
   playbackButton.hidden = !isVideo;
   previewPanel.classList.toggle("is-video", isVideo);
@@ -64,25 +122,25 @@ function renderWallpaper(value) {
   if (isVideo) {
     video.src = wallpaperUrl;
     syncPlayback();
-  } else if (value) {
-    photo.src = wallpaperUrl;
-    preview.src = wallpaperUrl;
+  } else if (imageSource) {
+    photo.src = imageSource;
+    preview.src = imageSource;
     photo.hidden = false;
     preview.hidden = false;
   }
 
-  const name = value?.file.name || defaultWallpaper;
+  const name = file?.name || selectedPreset?.name || defaultPreset.name;
   const nameLabel = element("wallpaper-name");
   nameLabel.textContent = name;
   nameLabel.title = name;
   mediaStatus.textContent = name;
-  resetWallpaper.disabled = wallpaperBusy || !value;
+  resetWallpaper.disabled = wallpaperBusy || selectedPreset === defaultPreset;
   syncPlaybackButton();
 }
 
 function renderDimming(preference) {
   dimmingPreference = preference;
-  const value = preference ?? (wallpaper ? defaultDimming.custom : defaultDimming.stock);
+  const value = preference ?? selectedPreset?.dimming ?? 40;
   document.documentElement.style.setProperty("--wallpaper-dim", value / 100);
   element("dimming-value").textContent = `${value}%`;
   dimControl.value = value;
@@ -125,12 +183,14 @@ async function checkVideo(file) {
   }
 }
 
-async function saveWallpaper(file) {
+async function saveWallpaper({ file, preset = defaultPreset } = {}) {
+  if (wallpaperBusy) return;
+  const focusedPreset = presetPicker.contains(document.activeElement) ? document.activeElement : undefined;
   wallpaperBusy = true;
-  chooseWallpaper.disabled = resetWallpaper.disabled = true;
-  mediaStatus.textContent = file ? "Preparing wallpaper…" : "Restoring wallpaper…";
+  chooseWallpaper.disabled = resetWallpaper.disabled = presetPicker.disabled = true;
+  mediaStatus.textContent = file ? "Preparing wallpaper…" : "Applying wallpaper…";
   try {
-    let next;
+    let next = preset === defaultPreset ? undefined : { kind: "preset", id: preset.id };
     if (file) {
       const isVideo = file.type.startsWith("video/") ||
         (!file.type.startsWith("image/") && /\.(mp4|m4v|webm|mov|ogv|mkv|avi)$/i.test(file.name));
@@ -153,7 +213,12 @@ async function saveWallpaper(file) {
   } finally {
     wallpaperBusy = false;
     chooseWallpaper.disabled = false;
-    resetWallpaper.disabled = !wallpaper;
+    resetWallpaper.disabled = selectedPreset === defaultPreset;
+    presetPicker.disabled = false;
+    updatePresetSelection();
+    if (focusedPreset && settings.open && document.activeElement === document.body) {
+      focusedPreset.focus({ preventScroll: true });
+    }
   }
 }
 
@@ -163,7 +228,8 @@ function openSettings(focusTarget) {
 }
 
 export function initializeCustomization() {
-  mediaStatus.textContent = defaultWallpaper;
+  mediaStatus.textContent = defaultPreset.name;
+  renderPresetPicker();
   observePreference("wallpaper", renderWallpaper, showStorageError);
   observePreference("dimming", renderDimming, showStorageError);
   observePreference("clockFormat", (value = "system") => {
@@ -178,7 +244,11 @@ export function initializeCustomization() {
   wallpaperInput.addEventListener("change", () => {
     const file = wallpaperInput.files[0];
     wallpaperInput.value = "";
-    if (file) saveWallpaper(file);
+    if (file) saveWallpaper({ file });
+  });
+  presetPicker.addEventListener("change", (event) => {
+    const preset = wallpaperById.get(event.target.value);
+    if (preset) saveWallpaper({ preset });
   });
 
   dimControl.addEventListener("input", () => renderDimming(dimControl.valueAsNumber));
