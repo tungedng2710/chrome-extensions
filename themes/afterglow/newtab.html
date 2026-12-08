@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>New Tab · Afterglow</title>
+  <link rel="icon" href="assets/icon-32.png">
+  <link rel="stylesheet" href="newtab.css">
+  <script type="module" src="newtab.js"></script>
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true">
+    <video id="wallpaper-video" muted loop playsinline preload="metadata"></video>
+    <img id="wallpaper-image" class="wallpaper-photo" alt="" hidden>
+    <div class="wallpaper-shade"></div>
+  </div>
+
+  <div class="dashboard">
+    <header class="topbar">
+      <nav class="utilities" aria-label="Google">
+        <a class="pill glass gmail" href="https://mail.google.com/mail/" aria-label="Gmail">
+          <svg aria-hidden="true"><use href="assets/icons.svg#gmail"></use></svg>
+          <span>Gmail</span>
+        </a>
+        <button type="button" class="circle glass" aria-label="Google apps" popovertarget="google-apps">
+          <svg aria-hidden="true"><use href="assets/icons.svg#apps"></use></svg>
+        </button>
+      </nav>
+      <section class="glass popover" id="google-apps" popover aria-labelledby="apps-title">
+        <h2 id="apps-title">Google apps</h2>
+        <nav class="app-grid" id="app-links" aria-label="Google apps"></nav>
+        <a class="popover-link all-apps" href="https://about.google/products/">
+          More Google apps <svg aria-hidden="true"><use href="assets/icons.svg#arrow-external"></use></svg>
+        </a>
+      </section>
+    </header>
+
+    <main class="main">
+      <div class="overview">
+        <section class="clock" aria-label="Local time">
+          <div class="clock-caption"><span class="indicator"></span> Local time</div>
+          <time class="clock-time" id="time">
+            <span id="time-digits">--:--</span><span id="time-period" class="time-period" hidden></span>
+          </time>
+          <time class="clock-date" id="date"></time>
+        </section>
+
+        <section class="calendar glass" aria-label="Calendar">
+          <header class="calendar-header">
+            <div>
+              <div class="section-kicker">Calendar</div>
+              <h2 id="calendar-month" aria-live="polite"></h2>
+            </div>
+            <div class="calendar-arrows">
+              <button class="small-icon" type="button" id="previous-month" aria-label="Previous month">
+                <svg aria-hidden="true"><use href="assets/icons.svg#chevron-left"></use></svg>
+              </button>
+              <button class="small-icon" type="button" id="next-month" aria-label="Next month">
+                <svg aria-hidden="true"><use href="assets/icons.svg#chevron-right"></use></svg>
+              </button>
+            </div>
+          </header>
+          <table class="calendar-table" aria-labelledby="calendar-month">
+            <thead><tr id="calendar-weekdays"></tr></thead>
+            <tbody id="calendar-days"></tbody>
+          </table>
+          <button class="today-button" type="button" id="today"><span class="indicator"></span> Today</button>
+        </section>
+      </div>
+
+      <section class="shortcuts glass" aria-labelledby="shortcuts-title">
+        <header class="shortcuts-header">
+          <h2 id="shortcuts-title">Shortcuts</h2>
+          <button class="compact-button" id="edit-shortcuts" type="button" aria-pressed="false">
+            <svg aria-hidden="true"><use href="assets/icons.svg#pencil"></use></svg>
+            <span>Edit</span>
+          </button>
+        </header>
+        <ul class="shortcut-grid" id="shortcut-grid"></ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wallpaper-controls">
+        <button class="wallpaper-label" id="wallpaper-settings" type="button" aria-label="Change wallpaper">
+          <svg aria-hidden="true"><use href="assets/icons.svg#landscape"></use></svg>
+          <span id="wallpaper-name">Alpine Dusk</span>
+        </button>
+        <button class="circle glass playback-button" id="playback" type="button" aria-label="Play wallpaper video" hidden>
+          <svg aria-hidden="true"><use id="playback-icon" href="assets/icons.svg#play"></use></svg>
+        </button>
+      </div>
+      <button class="pill glass customize" id="customize" type="button">
+        <svg aria-hidden="true"><use href="assets/icons.svg#sliders"></use></svg>
+        <span>Customize</span>
+      </button>
+    </footer>
+  </div>
+
+  <dialog class="glass dialog" id="settings" aria-labelledby="settings-title">
+    <header class="dialog-header">
+      <h2 id="settings-title">Customize</h2>
+      <form method="dialog">
+        <button type="submit" class="small-icon close-button" aria-label="Close settings">
+          <svg aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
+        </button>
+      </form>
+    </header>
+    <section class="settings-section" aria-labelledby="wallpaper-title">
+      <h3 id="wallpaper-title">Wallpaper</h3>
+      <div class="wallpaper-preview" id="wallpaper-preview" aria-hidden="true">
+        <img id="preview-image" alt="" hidden>
+        <svg id="preview-video-icon" aria-hidden="true" hidden><use href="assets/icons.svg#video"></use></svg>
+      </div>
+      <p class="setting-hint" id="media-status" role="status"></p>
+      <div class="setting-actions">
+        <input type="file" id="wallpaper-file" accept="image/*,video/*,.m4v,.mkv" hidden>
+        <button class="primary-button" id="choose-wallpaper" type="button">
+          <svg aria-hidden="true"><use href="assets/icons.svg#upload"></use></svg>
+          Choose image or video
+        </button>
+        <button class="secondary-button" id="reset-wallpaper" type="button" disabled>Restore default</button>
+      </div>
+      <label class="setting-row dim-row" for="wallpaper-dim">
+        <span>Wallpaper dimming</span>
+        <input id="wallpaper-dim" type="range" min="0" max="70" step="5" value="15">
+        <output id="dimming-value" for="wallpaper-dim">15%</output>
+      </label>
+    </section>
+    <section class="settings-section" aria-labelledby="appearance-title">
+      <h3 id="appearance-title">Appearance</h3>
+      <label class="setting-row" for="clock-format">
+        <span>Clock format</span>
+        <select id="clock-format">
+          <option value="system">Browser default</option>
+          <option value="12">12-hour</option>
+          <option value="24">24-hour</option>
+        </select>
+      </label>
+    </section>
+  </dialog>
+
+  <dialog class="glass dialog shortcut-dialog" id="shortcut-dialog" aria-labelledby="shortcut-dialog-title">
+    <header class="dialog-header">
+      <h2 id="shortcut-dialog-title">Add shortcut</h2>
+      <form method="dialog">
+        <button type="submit" class="small-icon close-button" aria-label="Close shortcut editor">
+          <svg aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
+        </button>
+      </form>
+    </header>
+    <form id="shortcut-form">
+      <label for="shortcut-name">Name</label>
+      <input id="shortcut-name" type="text" maxlength="40" placeholder="Example" required autofocus>
+      <label for="shortcut-url">Website address</label>
+      <input id="shortcut-url" type="text" inputmode="url" placeholder="https://example.com" maxlength="2048" required>
+      <p class="form-error" role="status" id="shortcut-error" hidden></p>
+      <div class="dialog-actions">
+        <button class="danger-button" id="remove-shortcut" type="button" hidden>Remove</button>
+        <button class="secondary-button" type="button" id="cancel-shortcut">Cancel</button>
+        <button class="primary-button" type="submit" id="save-shortcut">Save shortcut</button>
+      </div>
+    </form>
+  </dialog>
+
+  <p class="glass toast" role="status" id="toast" hidden></p>
+</body>
+</html>

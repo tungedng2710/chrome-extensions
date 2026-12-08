@@ -1,0 +1,9 @@
+# Chrome extension packages and signing keys
+*.crx
+*.pem
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~

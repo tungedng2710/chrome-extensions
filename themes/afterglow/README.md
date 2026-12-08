@@ -1,0 +1,29 @@
+# Afterglow for Chrome
+
+Afterglow replaces Chrome's New Tab page with a live local clock, a browsable monthly calendar, a shortcut tray, a Gmail button, and a Google apps launcher.
+
+## Install
+
+1. Open `chrome://extensions` in Chrome.
+2. Turn on **Developer mode**.
+3. Select **Load unpacked** and choose the `themes/afterglow` folder, which contains `manifest.json`.
+4. Open a new tab. If Chrome asks whether to keep the new page, choose **Keep it**.
+
+## Customize
+
+- Open **Customize** to upload a photo or a browser-supported video such as MP4 or WebM, adjust wallpaper dimming, or choose a 12- or 24-hour clock. Video loops without sound. The wallpaper label opens the same settings, and a playback button appears for videos.
+- Select **Add shortcut** to add a website. Select **Edit**, then choose a shortcut to change or remove it. The six included links count toward the ten-shortcut limit.
+- Shortcuts use the site's favicon from Chrome's cache, with bundled favicons for the included links and Flow. For other sites, Afterglow tries the site's `/favicon.ico` and displays the shortcut's initial if the icon is unavailable. Open the site once in Chrome to pick up a favicon published at a custom path.
+- Use the calendar arrows to browse months and **Today** to return to the current month.
+
+Wallpapers and preferences are stored in the Chrome profile where Afterglow is installed. The extension uses Chrome's `favicon` permission to read cached icons for saved shortcut URLs. Chrome uses its own New Tab page in Incognito. [Chrome favicon documentation](https://developer.chrome.com/docs/extensions/how-to/ui/favicons) · [Chrome override documentation](https://developer.chrome.com/docs/extensions/develop/ui/override-chrome-pages)
+
+## Assets
+
+The default [Alpine Dusk wallpaper](assets/alpine-dusk.webp) was created with built-in ImageGen and compressed to WebP for the extension. Manrope is included under its [Open Font License](assets/manrope-OFL.txt). The Google and Google Maps launcher icons are from [Simple Icons](https://github.com/simple-icons/simple-icons).
+
+Bundled shortcut icons come from the favicons published by [Chrome Web Store](https://ssl.gstatic.com/chrome/webstore/images/icon_96px.png), [GitHub](https://github.githubassets.com/favicons/favicon.png), [ChatGPT](https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon-48x48.7d42b2e65f.png), [Claude](https://claude.ai/favicon.ico), [Hugging Face](https://huggingface.co/favicon.ico), [TONVERSE](https://tungedng2710.github.io/assets/brand_assets/icons/favicon-512.png), and [Google Flow](https://www.gstatic.com/aitestkitchen/website/flow/favicon/flow_icon_192.png).
+
+### Wallpaper generation prompt
+
+> Use case: photorealistic-natural. Asset: full-bleed desktop browser wallpaper, widescreen 16:9. A realistic alpine lake at late blue hour, photographed shore level from the very center looking out over a calm dark lake, with layered rugged mountains behind. A beautifully detailed taller triangular peak and sweeping slope sit well to the right side, dark ridges enter from the left, with a low distant saddle and soft dusty peach-lavender afterglow just above the water at the center. Deep blue ink and dark slate sky in the upper half, with a few fine quiet stars and subtle high cloud textures, fading to a thin warm horizon. The water has subtle muted mauve and blue reflections and natural small ripples, with a few very dark shore rocks low in the corners. Horizon around 59 percent down, medium-dark uncluttered sky and shadows behind white interface widgets. Rich photographic detail, quietly dramatic landscape photography, atmospheric haze, editorial color grading with naturally muted warmth. No people, buildings, text, branding, borders, beams or fantasy elements. The image is a wallpaper only, with no user interface or overlays.
