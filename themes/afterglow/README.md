@@ -2,6 +2,8 @@
 
 Afterglow replaces Chrome's New Tab page with a live local clock, a browsable monthly calendar, a shortcut tray, a Gmail button, and a Google apps launcher.
 
+![Afterglow new tab preview](assets/demo.png)
+
 ## Install in Chrome
 
 Run this command to get a local copy.
