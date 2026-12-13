@@ -2,6 +2,8 @@
 
 Odyssey is an Ancient Greece-inspired Chrome New Tab extension. It pairs the supplied cinematic wallpapers with bronze details, a Greek-key border, and a classical serif clock.
 
+![Odyssey new tab preview](assets/demo.png)
+
 ## Install in Chrome
 
 1. Open `chrome://extensions` in Chrome.
