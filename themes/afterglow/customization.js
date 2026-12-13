@@ -1,4 +1,4 @@
-import { setClockFormat } from "./clock.js";
+import { setClockFormat, setClockStyle } from "./clock.js";
 import { observePreference, updatePreference } from "./storage.js";
 import { element, icon, showStorageError } from "./ui.js";
 
@@ -12,6 +12,7 @@ const builtInWallpapers = [
 ];
 const wallpaperById = new Map(builtInWallpapers.map((preset) => [preset.id, preset]));
 const settings = element("settings");
+const wallpaper = element("wallpaper");
 const video = element("wallpaper-video");
 const photo = element("wallpaper-image");
 const preview = element("preview-image");
@@ -25,6 +26,9 @@ const presetPicker = element("wallpaper-presets");
 const presetGrid = element("wallpaper-preset-grid");
 const dimControl = element("wallpaper-dim");
 const formatControl = element("clock-format");
+const clockStylePicker = element("clock-styles");
+const clockStyleOptions = Array.from(clockStylePicker.querySelectorAll('input[type="radio"]'));
+const defaultClockStyle = clockStyleOptions.find((option) => option.defaultChecked);
 const playbackButton = element("playback");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -33,6 +37,7 @@ let wallpaperUrl;
 let playbackChoice;
 let dimmingPreference;
 let wallpaperBusy = false;
+let savedClockStyle = defaultClockStyle;
 
 function presetImage(preset, thumbnail = false) {
   if (preset === defaultPreset) return "assets/alpine-dusk.webp";
@@ -100,6 +105,7 @@ function syncPlayback() {
 function renderWallpaper(value) {
   const file = value?.file;
   selectedPreset = file ? undefined : wallpaperById.get(value?.id) ?? defaultPreset;
+  wallpaper.classList.toggle("is-default", selectedPreset === defaultPreset);
   updatePresetSelection();
   renderDimming(dimmingPreference);
   video.pause();
@@ -230,11 +236,16 @@ function openSettings(focusTarget) {
 export function initializeCustomization() {
   mediaStatus.textContent = defaultPreset.name;
   renderPresetPicker();
-  observePreference("wallpaper", renderWallpaper, showStorageError);
-  observePreference("dimming", renderDimming, showStorageError);
-  observePreference("clockFormat", (value = "system") => {
+  const wallpaperReady = observePreference("wallpaper", renderWallpaper, showStorageError);
+  const dimmingReady = observePreference("dimming", renderDimming, showStorageError);
+  const clockFormatReady = observePreference("clockFormat", (value = "system") => {
     formatControl.value = value;
     setClockFormat(value);
+  }, showStorageError);
+  const clockStyleReady = observePreference("clockStyle", (value) => {
+    savedClockStyle = clockStyleOptions.find((option) => option.value === value) ?? defaultClockStyle;
+    savedClockStyle.checked = true;
+    setClockStyle(savedClockStyle.value);
   }, showStorageError);
 
   element("customize").addEventListener("click", () => openSettings());
@@ -260,6 +271,13 @@ export function initializeCustomization() {
     const value = formatControl.value;
     updatePreference("clockFormat", () => value).catch(showStorageError);
   });
+  clockStylePicker.addEventListener("change", (event) => {
+    const value = event.target.value;
+    updatePreference("clockStyle", () => value).catch(() => {
+      savedClockStyle.checked = true;
+      showStorageError();
+    });
+  });
 
   playbackButton.addEventListener("click", () => {
     playbackChoice = video.paused;
@@ -280,4 +298,5 @@ export function initializeCustomization() {
     playbackChoice = undefined;
     syncPlayback();
   });
+  return Promise.all([wallpaperReady, dimmingReady, clockFormatReady, clockStyleReady]);
 }

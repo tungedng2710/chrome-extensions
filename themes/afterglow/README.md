@@ -2,21 +2,40 @@
 
 Afterglow replaces Chrome's New Tab page with a live local clock, a browsable monthly calendar, a shortcut tray, a Gmail button, and a Google apps launcher.
 
-## Install
+## Install in Chrome
+
+Run this command to get a local copy.
+
+```sh
+git clone https://github.com/tungedng2710/chrome-extensions.git
+```
 
 1. Open `chrome://extensions` in Chrome.
-2. Turn on **Developer mode**.
-3. Select **Load unpacked** and choose the `themes/afterglow` folder, which contains `manifest.json`.
-4. Open a new tab. If Chrome asks whether to keep the new page, choose **Keep it**.
+2. Turn on **Developer mode** in the upper-right corner.
+3. Select **Load unpacked**, then choose the `themes/afterglow` folder containing [manifest.json](manifest.json).
+4. Open a new tab in a regular Chrome window. If Chrome asks whether to keep Afterglow as your New Tab page, confirm.
+
+[Chrome’s guide to loading unpacked extensions](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world)
+
+## Update a local installation
+
+1. Update the files in the same `themes/afterglow` folder.
+2. Go to `chrome://extensions` and click **Reload** on the **Afterglow — New Tab** card.
+3. Open a new tab to see the update.
+
+Reloading from the same folder keeps your saved wallpapers, shortcuts, and preferences in your Chrome profile. [Chrome’s guide to reloading an extension](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#reload)
 
 ## Customize
 
 - Open **Customize** to upload a photo or a browser-supported video such as MP4 or WebM, adjust wallpaper dimming, or choose a 12- or 24-hour clock. Video loops without sound. The wallpaper label opens the same settings, and a playback button appears for videos.
+- Under **Customize → Appearance**, choose **Modern**, **Monospace**, **Glass**, or **Analog**. Afterglow saves the clock style across tabs. The separate **Clock format** setting controls the digital time readout in every style.
 - Choose a preset under **Built-in wallpapers**. Afterglow saves the selection across tabs, and the bundled photos work offline. **Restore default** selects Alpine Dusk.
 - Select **Add shortcut** to add a website. Select **Edit**, then choose a shortcut to change or remove it. The six included links count toward the ten-shortcut limit.
 - In **Edit** mode, drag shortcuts into the order you want. You can also focus a shortcut and move it with the left and right arrow keys. Afterglow saves the order as you move items.
 - Shortcuts use the site's favicon from Chrome's cache, with bundled favicons for the included links and Flow. For other sites, Afterglow tries the site's `/favicon.ico` and displays the shortcut's initial if the icon is unavailable. Open the site once in Chrome to pick up a favicon published at a custom path.
-- Use the calendar arrows to browse months and **Today** to return to the current month.
+- Switch between **Gregorian** and **Âm lịch** in the calendar. Lunar mode shows Vietnamese lunar months, including leap months marked **nhuận**, with the corresponding Gregorian day/month below each date. The arrows follow the selected calendar, and **Today** uses Vietnam time (UTC+7) in lunar mode. Afterglow saves the calendar choice across tabs.
+
+Vietnamese lunar dates work offline for Gregorian dates from 1900 through 2100. The bundled table uses the modern UTC+7 convention for that full range and can differ from historical almanacs. It retains the month starts, lunar years, month numbers, and leap flags from the original dataset. [Nhật Nguyệt calendar dataset](https://huggingface.co/datasets/nhatnguyet/lich-am-duong-1900-2100/tree/a313b3764e4a757aa8fae53b09ebb3b7dfea8359) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Wallpapers and preferences are stored in the Chrome profile where Afterglow is installed. The extension uses Chrome's `favicon` permission to read cached icons for saved shortcut URLs. Chrome uses its own New Tab page in Incognito. [Chrome favicon documentation](https://developer.chrome.com/docs/extensions/how-to/ui/favicons) · [Chrome override documentation](https://developer.chrome.com/docs/extensions/develop/ui/override-chrome-pages)
 

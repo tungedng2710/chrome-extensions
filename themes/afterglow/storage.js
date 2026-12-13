@@ -10,6 +10,7 @@ const database = new Promise((resolve, reject) => {
     resolve(db);
   };
   request.onerror = () => reject(request.error);
+  request.onblocked = () => reject(new Error("The settings database is blocked."));
 });
 
 async function readPreference(key) {
@@ -37,8 +38,21 @@ async function refresh(key) {
 channel.addEventListener("message", ({ data }) => refresh(data));
 
 export function observePreference(key, render, onError) {
-  subscriptions.set(key, { render, onError, revision: 0 });
+  const ready = new Promise((resolve) => {
+    subscriptions.set(key, {
+      revision: 0,
+      render(value) {
+        render(value);
+        resolve();
+      },
+      onError(error) {
+        onError(error);
+        resolve();
+      },
+    });
+  });
   refresh(key);
+  return ready;
 }
 
 export async function updatePreference(key, change) {

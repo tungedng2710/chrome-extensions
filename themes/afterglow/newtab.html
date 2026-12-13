@@ -10,13 +10,13 @@
   <script type="module" src="newtab.js"></script>
 </head>
 <body>
-  <div class="wallpaper" aria-hidden="true">
+  <div class="wallpaper is-default" id="wallpaper" aria-hidden="true" hidden>
     <video id="wallpaper-video" muted loop playsinline preload="metadata"></video>
     <img id="wallpaper-image" class="wallpaper-photo" alt="" hidden>
     <div class="wallpaper-shade"></div>
   </div>
 
-  <div class="dashboard">
+  <div class="dashboard" id="dashboard" hidden>
     <header class="topbar">
       <nav class="utilities" aria-label="Google">
         <a class="pill glass gmail" href="https://mail.google.com/mail/" aria-label="Gmail">
@@ -38,18 +38,24 @@
 
     <main class="main">
       <div class="overview">
-        <section class="clock" aria-label="Local time">
-          <div class="clock-caption"><span class="indicator"></span> Local time</div>
-          <time class="clock-time" id="time">
-            <span id="time-digits">--:--</span><span id="time-period" class="time-period" hidden></span>
-          </time>
-          <time class="clock-date" id="date"></time>
+        <section class="clock" id="clock" data-clock-style="modern" aria-label="Local time">
+          <div class="clock-dial" id="clock-dial" aria-hidden="true">
+            <span class="clock-hand hour-hand"></span>
+            <span class="clock-hand minute-hand"></span>
+          </div>
+          <div class="clock-reading">
+            <div class="clock-caption"><span class="indicator"></span> Local time</div>
+            <time class="clock-time" id="time">
+              <span id="time-digits">--:--</span><span id="time-period" class="time-period" hidden></span>
+            </time>
+            <time class="clock-date" id="date"></time>
+          </div>
         </section>
 
-        <section class="calendar glass" aria-label="Calendar">
+        <section class="calendar glass" id="calendar" data-calendar-mode="gregorian" aria-label="Calendar">
           <header class="calendar-header">
             <div>
-              <div class="section-kicker">Calendar</div>
+              <div class="section-kicker" id="calendar-kind">Calendar</div>
               <h2 id="calendar-month" aria-live="polite"></h2>
             </div>
             <div class="calendar-arrows">
@@ -65,7 +71,13 @@
             <thead><tr id="calendar-weekdays"></tr></thead>
             <tbody id="calendar-days"></tbody>
           </table>
-          <button class="today-button" type="button" id="today"><span class="indicator"></span> Today</button>
+          <div class="calendar-footer">
+            <button class="today-button" type="button" id="today"><span class="indicator"></span> Today</button>
+            <div class="calendar-mode" role="group" aria-label="Calendar system">
+              <button type="button" id="calendar-gregorian" aria-pressed="true">Gregorian</button>
+              <button type="button" id="calendar-lunar" aria-pressed="false" aria-label="Âm lịch (Vietnamese lunar calendar)"><span lang="vi">Âm lịch</span></button>
+            </div>
+          </div>
         </section>
       </div>
 
@@ -137,6 +149,36 @@
       </section>
       <section class="settings-section" aria-labelledby="appearance-title">
         <h3 id="appearance-title">Appearance</h3>
+        <fieldset class="clock-styles" id="clock-styles">
+          <legend>Clock style</legend>
+          <div class="clock-style-grid">
+            <label class="clock-style-option">
+              <input class="visually-hidden" type="radio" name="clock-style" value="modern" checked>
+              <span class="clock-style-sample" aria-hidden="true">09:41</span>
+              <span>Modern</span>
+            </label>
+            <label class="clock-style-option">
+              <input class="visually-hidden" type="radio" name="clock-style" value="mono">
+              <span class="clock-style-sample" data-sample="mono" aria-hidden="true">09:41</span>
+              <span>Monospace</span>
+            </label>
+            <label class="clock-style-option">
+              <input class="visually-hidden" type="radio" name="clock-style" value="glass">
+              <span class="clock-style-sample" data-sample="glass" aria-hidden="true"><span>09:41</span></span>
+              <span>Glass</span>
+            </label>
+            <label class="clock-style-option">
+              <input class="visually-hidden" type="radio" name="clock-style" value="analog">
+              <span class="clock-style-sample" aria-hidden="true">
+                <span class="clock-dial">
+                  <span class="clock-hand hour-hand"></span>
+                  <span class="clock-hand minute-hand"></span>
+                </span>
+              </span>
+              <span>Analog</span>
+            </label>
+          </div>
+        </fieldset>
         <label class="setting-row" for="clock-format">
           <span>Clock format</span>
           <select id="clock-format">

@@ -43,8 +43,9 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  background: #17223b var(--wallpaper-photo) center 55% / cover no-repeat;
+  background: #11182b;
 }
+.wallpaper.is-default { background: #17223b var(--wallpaper-photo) center 55% / cover no-repeat; }
 .wallpaper > * { position: absolute; inset: 0; }
 .wallpaper video, .wallpaper-photo {
   inline-size: 100%;
@@ -129,7 +130,13 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
   gap: 26px;
   padding-inline: clamp(0px, 3.35vw, 52px);
 }
-.clock { min-width: 0; padding-bottom: 9px; }
+.clock {
+  --clock-digit-size: clamp(77px, 10vw, 150px);
+  --clock-mono-font: ui-monospace, "Courier New", monospace;
+  min-width: 0;
+  padding-bottom: 9px;
+}
+.clock-reading { min-width: 0; }
 .clock-caption, .section-kicker {
   display: flex;
   align-items: center;
@@ -160,7 +167,7 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
   text-shadow: 0 7px 38px rgb(13 11 34 / 42%), 0 1px 2px rgb(13 11 34 / 22%);
 }
 #time-digits {
-  font-size: clamp(77px, 10vw, 150px);
+  font-size: var(--clock-digit-size);
   font-weight: 500;
   letter-spacing: -.082em;
   line-height: 1.04;
@@ -181,6 +188,89 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
   letter-spacing: -.035em;
   text-shadow: 0 2px 9px rgb(11 11 27 / 85%);
 }
+.clock[data-clock-style="mono"] {
+  --clock-digit-size: clamp(56px, 8.5vw, 124px);
+}
+.clock[data-clock-style="mono"] #time-digits {
+  padding-right: 0;
+  color: #d7fff5;
+  font-family: var(--clock-mono-font);
+  letter-spacing: -.07em;
+}
+.clock[data-clock-style="glass"] {
+  --clock-digit-size: clamp(62px, 8vw, 116px);
+  justify-self: start;
+  max-width: 100%;
+  padding: clamp(12px, 2.4vw, 28px);
+  border-radius: 28px;
+}
+.clock[data-clock-style="glass"] #time-digits { font-weight: 650; }
+.clock[data-clock-style="glass"] .clock-caption,
+.clock[data-clock-style="glass"] .clock-date,
+.clock[data-clock-style="analog"] .clock-caption,
+.clock[data-clock-style="analog"] .clock-date { padding-left: 0; }
+
+.clock-dial {
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--dial-size, 36px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(247 232 255 / 42%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 15%, #4e456c, #1c1f38 76%);
+  box-shadow: inset 0 1px 1px rgb(249 236 255 / 18%), 0 5px 20px rgb(12 10 25 / 27%);
+}
+.clock-dial::before,
+.clock-dial::after {
+  position: absolute;
+  content: "";
+  border-radius: 50%;
+}
+.clock-dial::before {
+  inset: 8%;
+  background: repeating-conic-gradient(from -1.2deg, #e1d3f0 0deg 2.4deg, transparent 2.4deg 30deg);
+  mask-image: radial-gradient(farthest-side, transparent 86%, black 87%);
+}
+.clock-dial::after {
+  top: 50%;
+  left: 50%;
+  width: 5%;
+  aspect-ratio: 1;
+  background: #f5e6ff;
+  transform: translate(-50%, -50%);
+}
+.clock-hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  min-width: 1px;
+  border-radius: 100px;
+  transform-origin: 50% 100%;
+}
+.hour-hand {
+  width: 3%;
+  height: 25%;
+  background: #cbb4f7;
+  transform: translateX(-50%) rotate(var(--hour-angle, -56deg));
+}
+.minute-hand {
+  width: 2%;
+  height: 35%;
+  background: #faf2ff;
+  transform: translateX(-50%) rotate(var(--minute-angle, 48deg));
+}
+.clock > .clock-dial { display: none; }
+.clock[data-clock-style="analog"] {
+  --dial-size: clamp(100px, 14vw, 182px);
+  --clock-digit-size: clamp(33px, 4.8vw, 67px);
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 32px);
+}
+.clock[data-clock-style="analog"] > .clock-dial { display: block; }
+.clock[data-clock-style="analog"] .clock-date { font-size: clamp(13px, 1.6vw, 18px); }
+.clock[data-clock-style="analog"] .time-period { font-size: 12px; }
 
 .calendar { padding: 20px 20px 14px; border-radius: 27px; }
 .calendar-header {
@@ -245,13 +335,31 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
   font-weight: 800;
   opacity: 1;
 }
+.calendar[data-calendar-mode="lunar"] .calendar-day {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  inline-size: min(100%, 36px);
+  block-size: 34px;
+  line-height: 1.15;
+  vertical-align: middle;
+}
+.calendar-solar-day { font-size: 9px; font-weight: 650; opacity: .86; }
+.calendar-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin-top: 5px;
+}
 .today-button {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   min-height: 29px;
   padding: 0 7px;
-  margin-top: 5px;
   border: 1px solid transparent;
   border-radius: 8px;
   color: #efe0ff;
@@ -261,6 +369,26 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
 }
 .today-button:hover { background: rgb(232 209 255 / 13%); }
 .today-button .indicator { width: 5px; height: 5px; }
+.calendar-mode {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid rgb(250 240 255 / 16%);
+  border-radius: 100px;
+  background: rgb(24 19 43 / 45%);
+}
+.calendar-mode button {
+  min-height: 24px;
+  padding-inline: 8px;
+  border: 0;
+  border-radius: 100px;
+  color: var(--muted);
+  background: transparent;
+  font-size: 10px;
+  font-weight: 800;
+}
+.calendar-mode button:hover { background: rgb(235 221 255 / 15%); }
+.calendar-mode button[aria-pressed="true"] { color: #2a2045; background: #e4d3ff; }
 
 .shortcuts { min-width: 0; padding: 15px 22px 19px; border-radius: 29px; }
 .shortcuts-header {
@@ -528,13 +656,13 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
 .wallpaper-preview.is-video { background: linear-gradient(130deg, #40395a, #23263f); }
 .wallpaper-preview img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
 .wallpaper-preview svg { width: 34px; height: 34px; }
-.wallpaper-presets {
+.wallpaper-presets, .clock-styles {
   min-inline-size: 0;
   margin: 16px 0 0;
   padding: 0;
   border: 0;
 }
-.wallpaper-presets legend {
+.wallpaper-presets legend, .clock-styles legend {
   padding: 0;
   margin-bottom: 8px;
   font-size: 12px;
@@ -545,7 +673,7 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
-.wallpaper-option {
+.wallpaper-option, .clock-style-option {
   position: relative;
   overflow: hidden;
   border: 1px solid var(--edge);
@@ -553,12 +681,12 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
   background: rgb(226 206 251 / 7%);
   cursor: pointer;
 }
-.wallpaper-option:hover { background: rgb(226 206 251 / 15%); }
-.wallpaper-option:has(input:checked) {
+.wallpaper-option:hover, .clock-style-option:hover { background: rgb(226 206 251 / 15%); }
+.wallpaper-option:has(input:checked), .clock-style-option:has(input:checked) {
   border-color: var(--focus);
   background: rgb(226 206 251 / 19%);
 }
-.wallpaper-option:has(input:focus-visible) {
+.wallpaper-option:has(input:focus-visible), .clock-style-option:has(input:focus-visible) {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
@@ -595,6 +723,43 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
 .wallpaper-option:has(input:checked) .wallpaper-option-check { display: grid; }
 .wallpaper-option-check svg { width: 14px; height: 14px; }
 .wallpaper-presets + .dim-row { margin-top: 12px; }
+.clock-styles { margin-top: 0; }
+.clock-style-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.clock-style-option {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 7px 3px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 750;
+}
+.clock-style-sample {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  font-size: 23px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.07em;
+}
+.clock-style-sample[data-sample="mono"] {
+  color: #d7fff5;
+  font: 500 18px ui-monospace, "Courier New", monospace;
+  letter-spacing: -.08em;
+}
+.clock-style-sample[data-sample="glass"] span {
+  padding: 0 5px;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  background: linear-gradient(155deg, rgb(255 248 255 / 22%), rgb(235 221 255 / 6%));
+  font-size: 18px;
+  font-weight: 650;
+}
 .setting-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .setting-hint {
   margin-block: 8px 10px;
@@ -681,7 +846,13 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
   .overview { grid-template-columns: 1fr 265px; gap: 10px; padding-inline: 0; }
   .calendar { padding-inline: 12px; }
   .clock-caption, .clock-date { padding-left: 4px; }
-  #time-digits { font-size: clamp(62px, 12.3vw, 100px); }
+  .clock { --clock-digit-size: clamp(62px, 12.3vw, 100px); }
+  .clock[data-clock-style="mono"] { --clock-digit-size: clamp(51px, 9vw, 86px); }
+  .clock[data-clock-style="analog"] {
+    --dial-size: clamp(84px, 15vw, 128px);
+    --clock-digit-size: clamp(28px, 5.2vw, 42px);
+  }
+  .clock[data-clock-style="analog"] .clock-time { gap: 5px; }
 }
 @media (max-width: 540px) {
   :root { --utility-height: 39px; --page-gutter: 16px; }
@@ -689,10 +860,16 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
   .gmail { padding-inline: 11px; gap: 5px; }
   .main { padding-block: 34px; gap: 24px; }
   .overview { grid-template-columns: 1fr; justify-items: center; gap: 26px; }
-  .clock { padding: 0; text-align: center; }
+  .clock { --clock-digit-size: clamp(68px, 20vw, 100px); padding: 0; text-align: center; }
   .clock-caption, .clock-time { justify-content: center; }
   .clock-caption, .clock-date { padding-left: 0; }
-  #time-digits { font-size: clamp(68px, 20vw, 100px); }
+  .clock[data-clock-style="mono"] { --clock-digit-size: clamp(57px, 16vw, 89px); }
+  .clock[data-clock-style="glass"] { justify-self: center; }
+  .clock[data-clock-style="analog"] {
+    --dial-size: clamp(96px, 25vw, 130px);
+    --clock-digit-size: clamp(37px, 9vw, 53px);
+    max-width: 100%;
+  }
   .calendar { width: min(100%, 322px); padding-inline: 18px; }
   .footer { gap: 10px; }
   .shortcut-icon { width: 43px; height: 43px; border-radius: 13px; }
@@ -701,6 +878,7 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
 }
 @media (max-width: 420px) {
   .wallpaper-preset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .clock-style-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 375px) {
   .gmail span { display: none; }

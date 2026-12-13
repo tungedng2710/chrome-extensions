@@ -1,3 +1,4 @@
+import { initializeCalendar } from "./calendar.js";
 import { initializeClock } from "./clock.js";
 import { initializeCustomization } from "./customization.js";
 import { initializeShortcuts } from "./shortcuts.js";
@@ -30,7 +31,25 @@ function initializeGoogleApps() {
   element("app-links").replaceChildren(...links);
 }
 
+async function waitForWallpaper() {
+  const photo = element("wallpaper-image");
+  if (!photo.hasAttribute("src")) return;
+  // Give the saved image a head start without delaying the controls for a slow decode.
+  let timeout;
+  await Promise.race([
+    photo.decode().catch(() => {}),
+    new Promise((resolve) => { timeout = setTimeout(resolve, 150); }),
+  ]);
+  clearTimeout(timeout);
+}
+
+const calendarReady = initializeCalendar();
 initializeClock();
-initializeCustomization();
-initializeShortcuts();
+const customizationReady = initializeCustomization();
+const shortcutsReady = initializeShortcuts();
 initializeGoogleApps();
+
+await Promise.all([calendarReady, customizationReady, shortcutsReady]);
+await waitForWallpaper();
+element("wallpaper").hidden = false;
+element("dashboard").hidden = false;

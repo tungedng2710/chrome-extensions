@@ -215,8 +215,10 @@ async function moveShortcut(id, targetId) {
 
 export function initializeShortcuts() {
   cancelDrag = enableShortcutDragging(grid, moveShortcut);
-  renderShortcuts();
-  observePreference("shortcuts", renderShortcuts, showStorageError);
+  const ready = observePreference("shortcuts", renderShortcuts, () => {
+    renderShortcuts();
+    showStorageError();
+  });
 
   grid.addEventListener("keydown", (event) => {
     if (!grid.hasAttribute("data-reorderable") || event.altKey || event.ctrlKey ||
@@ -275,4 +277,5 @@ export function initializeShortcuts() {
     const id = selectedId;
     saveChange((current) => current.filter((shortcut) => shortcut.id !== id));
   });
+  return ready;
 }
