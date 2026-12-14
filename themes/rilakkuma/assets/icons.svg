@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="apps" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M6 4.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM6 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM6 16.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/>
+  </symbol>
+  <symbol id="chevron-left" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m14.5 6.5-5.5 5.5 5.5 5.5"/>
+  </symbol>
+  <symbol id="chevron-right" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m9.5 6.5 5.5 5.5-5.5 5.5"/>
+  </symbol>
+  <symbol id="pencil" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="m15 5 4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z"/>
+  </symbol>
+  <symbol id="plus" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" d="M12 5v14M5 12h14"/>
+  </symbol>
+  <symbol id="landscape" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 16 5-5 4.5 4.5 3-3L21 18"/><circle cx="15.8" cy="8.6" r="1"/>
+    </g>
+  </symbol>
+  <symbol id="sliders" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" d="M4 5h4m4 0h8M4 12h9m4 0h3M4 19h2m4 0h10M8 3v4m9 3v4m-7 3v4"/>
+  </symbol>
+  <symbol id="close" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/>
+  </symbol>
+  <symbol id="check" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m5 12 4.5 4.5L19 7"/>
+  </symbol>
+  <symbol id="upload" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m-4 4 4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+  </symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.7c0-.7.8-1.1 1.4-.7l10 6.3c.6.3.6 1.1 0 1.5l-10 6.3c-.6.4-1.4 0-1.4-.7Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M9 6v12m6-12v12"/></symbol>
+  <symbol id="video" viewBox="0 0 24 24">
+    <rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path fill="currentColor" d="m10 8.5 5.6 3.5-5.6 3.5Z"/>
+  </symbol>
+  <symbol id="arrow-external" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M8 16 17 7M9 7h8v8"/>
+  </symbol>
+  <symbol id="gmail" viewBox="0 0 24 24">
+    <path fill="#4285F4" d="M2 20h4V9l-4-3v14Z"/><path fill="#34A853" d="M18 20h4V6l-4 3v11Z"/>
+    <path fill="#EA4335" d="M6 4v5l6 4.5L18 9V4l-6 4.5L6 4Z"/>
+    <path fill="#C5221F" d="M2 6V5a2 2 0 0 1 3.2-1.6L6 4v5L2 6Z"/><path fill="#FBBC04" d="M22 6V5a2 2 0 0 0-3.2-1.6L18 4v5l4-3Z"/>
+  </symbol>
+  <symbol id="calendar-app" viewBox="0 0 24 24">
+    <path fill="#4285F4" d="M2 5a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v2H2Z"/>
+    <path fill="#1A73E8" d="M2 7h4v11H2Z"/><path fill="#34A853" d="M2 18h15v4H5a3 3 0 0 1-3-3Z"/>
+    <path fill="#FBBC04" d="M18 7h4v10h-4Z"/><path fill="#EA4335" d="M17 17h5l-5 5Z"/>
+    <path fill="#fff" d="M6 7h12v10l-1 1H6Z"/>
+    <path fill="none" stroke="#4285F4" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" d="M8.7 10h2.5l-1.6 2h.7a1.4 1.4 0 1 1-.1 2.8 1.6 1.6 0 0 1-1.3-.6m4.7-3.3 1.4-.9v4.8"/>
+  </symbol>
+  <symbol id="drive" viewBox="0 0 24 24">
+    <path fill="#34A853" d="M8.6 2.4h6.7L6.6 17.5H0Z"/><path fill="#FBBC04" d="M8.6 2.4h6.7L24 17.5h-6.7Z"/>
+    <path fill="#4285F4" d="m0 17.5 3.3 5.7h17.4l3.3-5.7Z"/><path fill="#188038" d="m0 17.5 3.3 5.7 3.3-5.7Z"/><path fill="#EA4335" d="M17.3 17.5h6.7l-3.3 5.7Z"/><path fill="#1967D2" d="m8.6 2.4 3.4 5.8 3.3-5.8Z"/>
+  </symbol>
+  <symbol id="photos" viewBox="0 0 24 24">
+    <path fill="#FBBC04" d="M12 12H6a6 6 0 1 1 6-6Z"/><path fill="#EA4335" d="M12 12V6a6 6 0 1 1 6 6Z"/>
+    <path fill="#4285F4" d="M12 12h6a6 6 0 1 1-6 6Z"/><path fill="#34A853" d="M12 12v6a6 6 0 1 1-6-6Z"/>
+  </symbol>
+  <symbol id="docs" viewBox="0 0 24 24">
+    <path fill="#4285F4" d="M5 2h9l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"/><path fill="#A1C2FA" d="M14 2v5h5Z"/><path stroke="#fff" stroke-width="1.2" stroke-linecap="round" d="M8.5 11h7m-7 3h7m-7 3H13"/>
+  </symbol>
+  <symbol id="sheets" viewBox="0 0 24 24">
+    <path fill="#0F9D58" d="M5 2h9l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"/><path fill="#87CEAC" d="M14 2v5h5Z"/><path fill="none" stroke="#fff" stroke-width="1.1" d="M8.5 11h7v6h-7Zm0 3h7M12 11v6"/>
+  </symbol>
+  <symbol id="gemini" viewBox="0 0 24 24">
+    <defs><linearGradient id="gemini-tone" x2="0.9" y2="1"><stop stop-color="#9B72EF"/><stop offset=".57" stop-color="#5382EE"/><stop offset="1" stop-color="#D96570"/></linearGradient></defs>
+    <path fill="url(#gemini-tone)" d="M12 1.5c1.1 6.2 4.3 9.4 10.5 10.5-6.2 1.1-9.4 4.3-10.5 10.5C10.9 16.3 7.7 13.1 1.5 12 7.7 10.9 10.9 7.7 12 1.5Z"/>
+  </symbol>
+  <symbol id="youtube" viewBox="0 0 24 24">
+    <rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0033"/><path fill="#fff" d="m10 8.5 6 3.5-6 3.5Z"/>
+  </symbol>
+  <symbol id="google" viewBox="0 0 24 24"><path fill="#4285F4" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></symbol>
+  <symbol id="maps" viewBox="0 0 24 24"><path fill="#34A853" d="M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z"/></symbol>
+</svg>
