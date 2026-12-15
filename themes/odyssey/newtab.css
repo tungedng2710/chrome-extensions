@@ -41,7 +41,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   outline: 2px solid var(--focus);
   outline-offset: 4px;
 }
-h1, h2, h3, p { margin: 0; }
+h2, h3, p { margin: 0; }
 svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
 
 .wallpaper {
@@ -93,26 +93,8 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
 }
 
 .topbar {
+  justify-content: flex-end;
   padding-top: var(--header-inset);
-}
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  color: #faead3;
-  font: 700 27px/1 var(--display-font);
-  letter-spacing: .19em;
-  text-transform: uppercase;
-  text-shadow: 0 2px 12px #100b09;
-}
-.crest {
-  width: 36px;
-  height: 36px;
-  padding: 7px;
-  color: var(--accent);
-  background: rgb(33 22 16 / 75%);
-  border: 1px solid var(--edge);
-  border-radius: 50%;
 }
 
 .utilities, .wallpaper-controls { display: flex; align-items: center; gap: 10px; }
@@ -907,8 +889,6 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
 @media (max-width: 540px) {
   :root { --utility-height: 39px; --page-gutter: 16px; }
   .utilities { gap: 6px; }
-  .wordmark { gap: 7px; font-size: 20px; }
-  .crest { width: 29px; height: 29px; padding: 5px; }
   .gmail { padding-inline: 11px; gap: 5px; }
   .main { padding-block: 34px; gap: 24px; }
   .overview { grid-template-columns: 1fr; justify-items: center; gap: 26px; }

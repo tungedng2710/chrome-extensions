@@ -96,13 +96,9 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
   gap: 12px;
   padding-inline: var(--page-gutter);
 }
-.topbar { padding-top: var(--header-inset); }
-.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.brand img { flex: none; }
-.brand h1 {
-  margin: 0;
-  font: 900 clamp(23px, 2.4vw, 36px)/1 var(--display-font);
-  letter-spacing: -.055em;
+.topbar {
+  justify-content: flex-end;
+  padding-top: var(--header-inset);
 }
 
 .utilities, .wallpaper-controls { display: flex; align-items: center; gap: 10px; }
@@ -868,8 +864,6 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
 
 @media (max-width: 600px) {
   :root { --page-gutter: 18px; --utility-height: 38px; }
-  .brand { gap: 6px; }
-  .brand img { width: 36px; height: 36px; }
   .utilities { gap: 6px; }
   .gmail { padding-inline: 10px; gap: 5px; }
   .main {
