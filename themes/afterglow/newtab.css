@@ -390,16 +390,23 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
 .calendar-mode button:hover { background: rgb(235 221 255 / 15%); }
 .calendar-mode button[aria-pressed="true"] { color: #2a2045; background: #e4d3ff; }
 
-.shortcuts { min-width: 0; padding: 15px 22px 19px; border-radius: 29px; }
+.shortcuts {
+  align-self: center;
+  width: fit-content;
+  max-width: 100%;
+}
 .shortcuts-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   min-height: 28px;
-  margin: 0 1px 10px;
+  margin: 0 4px 12px;
   gap: 12px;
 }
-.shortcuts-header h2 { font-size: 15px; font-weight: 800; letter-spacing: -.03em; }
+.shortcuts-header h2 { font-size: 16px; font-weight: 800; letter-spacing: -.03em; }
+.shortcuts-header h2, .shortcut-hint, .shortcut-label {
+  text-shadow: 0 1px 2px rgb(15 12 31 / 90%), 0 2px 8px rgb(15 12 31 / 75%);
+}
 .compact-button {
   display: inline-flex;
   align-items: center;
@@ -407,15 +414,16 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
   padding: 4px 9px;
   border: 1px solid rgb(248 239 255 / 16%);
   border-radius: 100px;
-  background: rgb(214 193 247 / 9%);
+  background: rgb(30 24 48 / 70%);
   color: #f1e8fb;
   font-size: 11px;
   font-weight: 750;
 }
 .compact-button svg { width: 13px; height: 13px; }
-.compact-button:hover, .compact-button[aria-pressed="true"] { background: rgb(231 211 255 / 22%); }
+.compact-button:hover, .compact-button[aria-pressed="true"] { background: #4a3d61; }
 .shortcut-hint {
-  margin: -2px 1px 8px;
+  contain: inline-size;
+  margin: -2px 4px 8px;
   color: var(--muted);
   font-size: 11px;
 }
@@ -428,9 +436,11 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
   white-space: nowrap;
 }
 .shortcut-grid {
+  --shortcut-max-columns: 10;
   display: grid;
-  grid-template-columns: repeat(var(--shortcut-columns, 7), minmax(0, 1fr));
-  gap: 9px 6px;
+  grid-template-columns: repeat(min(var(--shortcut-columns, 7), var(--shortcut-max-columns)), minmax(0, 96px));
+  justify-content: center;
+  gap: 12px 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -442,14 +452,12 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
   justify-items: center;
   align-content: start;
   inline-size: 100%;
-  gap: 9px;
-  padding: 6px 3px 5px;
+  gap: 8px;
+  padding: 4px;
   border: 0;
   border-radius: 17px;
   background: transparent;
-  transition: background-color .2s ease;
 }
-.shortcut:hover { background-color: rgb(237 221 255 / 12%); }
 .shortcut-grid[data-reorderable] .shortcut[data-shortcut-id] {
   cursor: grab;
   touch-action: none;
@@ -473,24 +481,26 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
   position: relative;
   display: grid;
   place-items: center;
-  inline-size: 50px;
-  block-size: 50px;
+  inline-size: min(100%, 72px);
+  aspect-ratio: 1;
   border: 1px solid rgb(255 255 255 / 21%);
-  border-radius: 16px;
+  border-radius: 22px;
   color: #f7f1ff;
   background: linear-gradient(150deg, #8177ad, #534575);
   box-shadow: inset 0 1px 1px rgb(255 255 255 / 23%), 0 4px 12px rgb(12 11 29 / 35%);
-  font-size: 21px;
+  font-size: 29px;
   font-weight: 800;
-  transition: transform .2s ease;
+  transition: transform .2s ease, filter .2s ease;
 }
-.shortcut:hover .shortcut-icon { transform: translateY(-2px); }
-.shortcut-icon svg { width: 26px; height: 26px; }
+.shortcut:hover .shortcut-icon {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
 .shortcut-favicon {
   display: block;
-  width: 60%;
-  height: 60%;
-  border-radius: 6px;
+  width: 66%;
+  height: 66%;
+  border-radius: 8px;
   object-fit: contain;
 }
 .shortcut-icon[data-icon="webstore"] { background: linear-gradient(145deg, #6085cd, #3f529c); }
@@ -505,15 +515,18 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 7%);
   color: #eddefd;
 }
-.shortcut-icon[data-icon="plus"] svg { width: 21px; height: 21px; }
+.shortcut-icon[data-icon="plus"] svg { width: 26px; height: 26px; }
 .shortcut-label {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   max-width: 100%;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 11px;
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.25;
+  font-size: 12px;
   font-weight: 750;
-  text-shadow: 0 1px 5px rgb(15 12 31 / 68%);
 }
 .shortcut-edit-badge {
   position: absolute;
@@ -828,21 +841,14 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
   font-weight: 700;
 }
 
+@media (max-width: 960px) {
+  .shortcut-grid { --shortcut-max-columns: 8; }
+}
 @media (max-width: 900px) {
   .overview { padding-inline: 5px; }
-  .shortcuts { padding-inline: 14px; }
-  .shortcut-label {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    text-align: center;
-    line-height: 1.25;
-  }
 }
 @media (max-width: 750px) {
-  .shortcut-grid { grid-template-columns: repeat(min(var(--shortcut-columns, 7), 4), minmax(0, 1fr)); }
+  .shortcut-grid { --shortcut-max-columns: 4; }
   .overview { grid-template-columns: 1fr 265px; gap: 10px; padding-inline: 0; }
   .calendar { padding-inline: 12px; }
   .clock-caption, .clock-date { padding-left: 4px; }
@@ -872,9 +878,8 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
   }
   .calendar { width: min(100%, 322px); padding-inline: 18px; }
   .footer { gap: 10px; }
-  .shortcut-icon { width: 43px; height: 43px; border-radius: 13px; }
-  .shortcut-icon svg { width: 23px; height: 23px; }
-  .shortcut-label { font-size: 10px; }
+  .shortcut-icon { inline-size: min(100%, 60px); border-radius: 18px; font-size: 25px; }
+  .shortcut-label { font-size: 11px; }
 }
 @media (max-width: 420px) {
   .wallpaper-preset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -883,7 +888,7 @@ svg { display: block; inline-size: 20px; block-size: 20px; flex: none; }
 @media (max-width: 375px) {
   .gmail span { display: none; }
   .gmail { padding: 0; width: var(--utility-height); }
-  .shortcut-grid { grid-template-columns: repeat(min(var(--shortcut-columns, 7), 3), minmax(0, 1fr)); }
+  .shortcut-grid { --shortcut-max-columns: 3; }
 }
 @media (min-width: 541px) and (max-height: 670px) {
   .main { gap: 26px; padding-block: 22px; }
