@@ -74,10 +74,13 @@ function slotIcon(shortcut) {
     favicon.hidden = false;
   }, { once: true });
   tile.append(initial, favicon);
-  const fallback = site ? `assets/${site}-favicon.png` : new URL("/favicon.ico", url).href;
-  getCachedFavicon(url.href).then((cached) => {
-    if (favicon.isConnected) favicon.src = cached ?? fallback;
-  });
+  if (site) {
+    favicon.src = `assets/${site}-favicon.png`;
+  } else {
+    getCachedFavicon(url.href).then((cached) => {
+      if (favicon.isConnected) favicon.src = cached ?? new URL("/favicon.ico", url).href;
+    });
+  }
   return tile;
 }
 

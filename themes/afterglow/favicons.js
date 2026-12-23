@@ -4,7 +4,7 @@ let placeholderRequest;
 function faviconUrl(pageUrl, fallbackToHost = false) {
   const url = new URL(endpoint);
   url.searchParams.set("pageUrl", pageUrl);
-  url.searchParams.set("size", "64");
+  url.searchParams.set("size", "96");
   if (fallbackToHost) url.searchParams.set("fallbackToHost", "1");
   return url.href;
 }
@@ -14,7 +14,7 @@ async function readFavicon(url) {
     const response = await fetch(url, { cache: "no-store" });
     if (response.ok) return new Uint8Array(await response.arrayBuffer());
   } catch {
-    // The site or bundled icon is still available if Chrome's cache is inaccessible.
+    // The site's favicon is still available if Chrome's cache is inaccessible.
   }
 }
 
